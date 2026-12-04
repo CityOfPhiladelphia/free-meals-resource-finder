@@ -352,8 +352,8 @@ let $config = {
     // },
   },
   holidays: {
-    forceBanner: true,
-    forceBannerMessage: 'mapLocationWarning',
+    forceBanner: false,
+    forceBannerMessage: 'holidayClosureAllSites_thanksgiving',
     automaticBanner: true,
     // current: true,
     // holidayName: 'holidayLaborDay',
