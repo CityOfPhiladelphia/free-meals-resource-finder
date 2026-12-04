@@ -353,7 +353,7 @@ let $config = {
   },
   holidays: {
     forceBanner: false,
-    forceBannerMessage: 'holidayClosureAllSites_thanksgiving',
+    forceBannerMessage: 'winterHolidayClosureAllSites',
     automaticBanner: true,
     // current: true,
     // holidayName: 'holidayLaborDay',
