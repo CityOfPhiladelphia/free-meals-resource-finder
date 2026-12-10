@@ -53,6 +53,8 @@ let $config = {
     subtitle: 'i18n',
   },
   anySearch: true,
+  // pinboard sends this with its AIS address searches on the gateway
+  gatewayClientId: import.meta.env.VITE_GATEWAY_CLIENT_ID,
   allowZipcodeSearch: true,
   allowPrint: true,
   retractableRefine: true,
@@ -62,6 +64,7 @@ let $config = {
   searchBar: {
     searchTypes: [ 'address', 'zipcode' ],
     searchDistance: 1,
+    addressSuggestions: true,
   },
   fieldsUsed: {
     section: 'category_type',

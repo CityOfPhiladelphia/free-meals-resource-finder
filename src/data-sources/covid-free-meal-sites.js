@@ -3,13 +3,18 @@ export default {
   type: 'http-get',
   dependent: 'none',
   resettable: false,
-  url: 'https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/free_meal_sites_view/FeatureServer/0/query',
-  // url: 'https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/COVID19_FreeMealSites_3_0_PUBLICVIEW/FeatureServer/0/query',
+  url: 'https://api-prod.phila.gov/databridge-api/v1/get',
   options: {
     params: {
-      where: '1=1',
-      outFields: '*',
-      f: 'geojson',
+      table: 'free_meal_sites',
+      // the table also holds permanently closed sites
+      where: "status='Active'",
+      // set from .env.local for local dev and from a GitHub secret in the deploy workflows
+      client_id: import.meta.env.VITE_GATEWAY_CLIENT_ID,
+    },
+    // moves the gateway's features to where pinboard reads them
+    success: function(data) {
+      data.features = data.data.features;
     },
   },
 };
